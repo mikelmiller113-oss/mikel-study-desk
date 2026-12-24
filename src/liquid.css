@@ -1,0 +1,183 @@
+/* Neutral clear glass shared by all four landscapes. */
+main {
+  --panel: rgba(255, 255, 255, 0.03);
+  --line: rgba(236, 247, 255, 0.43);
+  --muted: #dce1e6;
+  --text: #f5f6f7;
+}
+/* The material lives in a separate visual layer, never on the content. */
+.glass {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+.glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(3px) saturate(105%);
+  -webkit-backdrop-filter: blur(3px) saturate(105%);
+  box-shadow:
+    0 12px 32px #04162b1c,
+    inset 0 1px 0 #ffffff28,
+    inset 0 -1px 0 #c9e9ff10;
+}
+.workspace {
+  text-shadow: 0 1px 5px #06182b80;
+}
+.timer-panel {
+  background-color: transparent;
+}
+.dark {
+  --panel: rgba(18, 20, 24, 0.06);
+  --line: rgba(223, 242, 255, 0.36);
+  --muted: #dce1e6;
+  --text: #f5f6f7;
+}
+.dark .timer-panel {
+  background-color: transparent;
+}
+.veil,
+.dark .veil {
+  background: rgba(6, 19, 36, 0.035);
+}
+.tasks form,
+.dark .tasks form {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: #e8f5ff40;
+}
+.task {
+  background: #e8f5ff06;
+}
+.task.active,
+.dark .task.active {
+  background: #ffffff12;
+  border-color: #e4f4ff48;
+}
+.checkbox {
+  border-color: #e3f3ff80;
+}
+.count {
+  background: #eaf6ff20;
+}
+.selected,
+.dark .selected {
+  background: #ffffff20 !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 2px 8px #03162c15;
+}
+.phase-tabs,
+.dark .phase-tabs {
+  background: #061a3018;
+  border-color: #e8f5ff30;
+}
+.sound > button {
+  background: #d7edff0f;
+  border-color: #e8f5ff40;
+}
+.sound.playing > button,
+.dark .sound.playing > button {
+  background: #ffffff24;
+  color: #f0f8ff;
+  border-color: #eaf7ff77;
+}
+.sound input {
+  accent-color: #dae4ea;
+}
+.sound-note,
+.task-footer,
+.chart-caption,
+.dark .sound-note,
+.dark .task-footer,
+.dark .chart-caption {
+  color: #dce1e6;
+}
+.track {
+  stroke: #d9edff28;
+}
+.progress,
+.dark .progress {
+  stroke: #e5ebef;
+}
+.start,
+.dark .start {
+  background: #ffffff16;
+  border-color: #e0f2ff60;
+  color: #f5faff;
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    0 5px 20px #071a3020;
+  backdrop-filter: none;
+}
+.start:hover,
+.dark .start:hover {
+  background: #ffffff2b;
+}
+.reset {
+  border-color: #e0f2ff50;
+}
+.timer-bottom {
+  border-color: #e0f2ff30;
+}
+.bar {
+  background: #e0e6eb40;
+}
+.bar.today {
+  background: #e0e6eba0;
+}
+.brand-icon {
+  background: #def0ff14;
+}
+.icon:hover {
+  background: #def0ff1f;
+}
+.modal,
+.dark .modal {
+  background-color: rgba(17, 39, 66, 0.83);
+  text-shadow: none;
+  backdrop-filter: none;
+}
+.setting-row input,
+select,
+.dark .setting-row input,
+.dark select,
+.edit-input {
+  background: #e0efff15;
+  color: #f3f8ff;
+  border-color: #c7e1f542;
+}
+select option {
+  background: #1c334a;
+  color: white;
+}
+.add {
+  background: #dcefff22;
+}
+.task-edit {
+  opacity: 0.7;
+}
+.toast {
+  background-color: #102d4cbf;
+  color: #f3f8ff;
+}
+.dark .time {
+  color: #f1f7ff;
+}
+
+.modal.glass-surface::before {
+  background: rgba(17, 39, 66, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.modal.glass-surface,
+.dark .modal.glass-surface {
+  background: transparent;
+}

@@ -1,0 +1,567 @@
+header {
+  margin-bottom: 32px;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+.brand-icon {
+  padding: 0;
+  overflow: hidden;
+}
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.workspace {
+  grid-template-columns: minmax(310px, 1.15fr) minmax(360px, 1.5fr) minmax(
+      265px,
+      1fr
+    );
+}
+.glass-surface {
+  position: relative;
+  isolation: isolate;
+}
+.glass-optics,
+.glass-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.glass-optics {
+  background-repeat: no-repeat;
+  background-size: var(--scene-size, cover);
+  background-position: calc(var(--scene-x, 0px) + var(--refraction-x, 0px))
+    calc(var(--scene-y, 0px) + var(--refraction-y, 0px));
+  padding: 5px;
+  filter: url(#glass-refraction);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: calc(0.2 + var(--glass-energy, 0) * 0.16);
+}
+.glass-light {
+  padding: 2px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  background: radial-gradient(
+    ellipse at var(--light-x, 50%) var(--light-y, 50%),
+    #fff 0%,
+    #d5efff88 18%,
+    #e5f6ff18 52%,
+    transparent 74%
+  );
+  opacity: 0.28;
+  transition: opacity 0.22s ease;
+  filter: drop-shadow(0 0 4px #caeaff80);
+}
+.glass-surface[data-tracking="true"] > .glass-light {
+  opacity: 0.95;
+}
+.glass-surface::before,
+.glass-light {
+  transform: translate(var(--glass-x, 0px), var(--glass-y, 0px))
+    rotate(var(--glass-tilt, 0deg));
+}
+.glass-surface[data-animating="true"] > .glass-light {
+  will-change: transform;
+}
+.glass-surface[data-motion="off"] > .glass-light {
+  display: none;
+}
+.glass-surface[data-motion="off"] > .glass-optics {
+  display: none;
+}
+.glass-filter-defs {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Transform the optical skin rather than the button's label or hit area. */
+.motion-enabled button {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.exit-immersive,
+.motion-enabled button.exit-immersive {
+  position: fixed;
+  z-index: 3;
+  background: rgba(214, 234, 255, 0.08);
+  border: 1px solid rgba(236, 247, 255, 0.48);
+  backdrop-filter: blur(3px);
+}
+.motion-enabled button:not(.glass-surface)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: rgba(224, 242, 255, 0);
+  border: 1px solid transparent;
+  transition:
+    transform 0.48s cubic-bezier(0.18, 1.7, 0.35, 1),
+    background 0.2s,
+    border-color 0.2s;
+}
+.motion-enabled button:hover:not(:disabled) {
+  transform: none;
+}
+.motion-enabled button:not(.glass-surface):hover:not(:disabled)::after {
+  transform: scale(1.045, 1.07);
+  background: #dcefff14;
+  border-color: #effaff45;
+}
+.motion-enabled button:not(.glass-surface):active:not(:disabled)::after {
+  transform: scale(0.93, 0.9);
+}
+.motion-enabled button.glass-surface:hover:not(:disabled)::before {
+  scale: 1.045 1.07;
+}
+.motion-enabled button.glass-surface:active:not(:disabled)::before {
+  scale: 0.93 0.9;
+}
+button.glass-surface::before {
+  transition: scale 0.48s cubic-bezier(0.18, 1.7, 0.35, 1);
+}
+.sliding-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  isolation: isolate;
+  gap: 0;
+  padding: 4px;
+}
+.sliding-tabs::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: inherit;
+  background: #ffffff20;
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 2px 8px #03162c15;
+  transform: translateX(calc(var(--tab-index, 0) * 100%));
+  transition:
+    transform 0.55s cubic-bezier(0.18, 1.55, 0.32, 1),
+    left 0.2s;
+  z-index: -1;
+}
+.sliding-tabs .selected,
+.dark .sliding-tabs .selected {
+  background: transparent !important;
+  box-shadow: none;
+}
+.sliding-tabs button {
+  position: relative;
+  white-space: nowrap;
+}
+.todo-tabs {
+  margin-top: 14px;
+  background: #061a3018;
+  border: 1px solid #e8f5ff30;
+  border-radius: 16px;
+  font-size: 11px;
+}
+.todo-tabs button {
+  padding: 8px 3px;
+  border-radius: 12px;
+}
+.phase-tabs {
+  width: 270px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.phase-tabs button {
+  padding: 8px 7px;
+}
+.tasks {
+  min-height: 580px;
+  padding: 24px 18px 18px;
+}
+.tasks form {
+  margin: 16px 0;
+}
+.task-list {
+  max-height: 440px;
+  min-height: 240px;
+}
+.task {
+  padding: 12px 8px;
+  gap: 7px;
+  min-height: 62px;
+  flex-wrap: wrap;
+}
+.task-name {
+  min-width: 90px;
+  flex: 1;
+  line-height: 1.6;
+}
+.task-actions {
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
+}
+.task-actions button {
+  width: 20px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.task-actions button:disabled {
+  opacity: 0.2;
+}
+.drag-handle {
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  opacity: 0.5;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+.dragging {
+  opacity: 0.38;
+}
+.drop-target {
+  border-color: #dcf2ff !important;
+  background: #d8edff30 !important;
+}
+.tasks .add {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.tasks .add .glass-light,
+.tasks .add .glass-optics {
+  inset: 0;
+}
+.task-footer {
+  justify-content: space-between;
+  gap: 8px;
+}
+.task-footer > span:last-child {
+  margin-left: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.timer-panel {
+  padding-bottom: 30px;
+  min-height: 580px;
+}
+.dial {
+  margin-top: 29px;
+}
+.timer-controls {
+  margin-top: 24px;
+}
+.current-task {
+  margin-top: 14px;
+}
+.sounds {
+  padding-bottom: 25px;
+}
+.stats {
+  padding-bottom: 24px;
+}
+.modal-backdrop {
+  z-index: 10;
+}
+.motion-enabled .modal-backdrop {
+  animation: overlay-in 0.2s ease both;
+}
+.motion-enabled .modal {
+  animation: surface-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.motion-enabled.immersive .timer-panel {
+  animation: surface-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.setting-row input[role="switch"] {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 20px;
+  padding: 2px;
+  background: #d7eaff25;
+  cursor: pointer;
+  position: relative;
+}
+.setting-row input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #edf6ff;
+  transition: transform 0.2s ease;
+}
+.setting-row input[role="switch"]:checked {
+  background: #8bc6f677;
+}
+.setting-row input[role="switch"]:checked::after {
+  transform: translateX(18px);
+}
+.motion-disabled *,
+.motion-disabled *::before,
+.motion-disabled *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.motion-disabled .glass-surface:hover {
+  transform: none;
+}
+.motion-disabled .start:hover {
+  transform: none;
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(290px, 1.15fr) minmax(320px, 1.3fr) minmax(
+        220px,
+        1fr
+      );
+    gap: 14px;
+  }
+  .tasks {
+    padding: 20px 14px;
+  }
+  .task-actions {
+    gap: 3px;
+  }
+  .task-actions button {
+    width: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .mobile-tabs {
+    display: flex;
+    justify-content: center;
+    background: #ffffff18;
+    border-radius: 22px;
+    padding: 4px;
+    width: max-content;
+    margin: 0 auto 22px;
+  }
+  .mobile-tabs button {
+    font-size: 12px;
+    padding: 9px 22px;
+    border-radius: 20px;
+  }
+  .workspace {
+    display: block;
+    max-width: 560px;
+  }
+  .mobile-hide {
+    display: none !important;
+  }
+  .right-stack {
+    gap: 20px;
+  }
+  .tasks {
+    min-height: 520px;
+  }
+  .timer-panel {
+    min-height: 560px;
+  }
+  .header-actions .date {
+    display: none;
+  }
+  .task-list {
+    max-height: 380px;
+  }
+  .immersive .mobile-hide.timer-panel {
+    display: block !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .glass-light,
+  .glass-optics {
+    display: none !important;
+  }
+}
+
+:root {
+  font-family:
+    "YouYuan", "幼圆", "Microsoft YaHei UI", "Microsoft YaHei", system-ui,
+    sans-serif;
+  font-synthesis: none;
+}
+.brand {
+  font-weight: 500;
+  font-size: 23px;
+}
+.panel-heading h2 {
+  font-weight: 500;
+  font-size: 19px;
+}
+.task-name {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.todo-tabs button,
+.phase-tabs button {
+  font-size: 13px;
+}
+.muted {
+  font-size: 12px;
+}
+.sound span {
+  font-size: 14px;
+}
+.current-task {
+  font-size: 14px;
+}
+.tiny-label,
+.round {
+  font-size: 12px;
+}
+.workspace {
+  text-shadow: 0 1px 4px #06182b60;
+}
+.time {
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: -2px;
+}
+.setting-row {
+  font-size: 15px;
+}
+.task-footer {
+  font-size: 11px;
+}
+.start {
+  font-size: 15px;
+}
+.timer-top {
+  font-size: 12px;
+}
+:root {
+  font-synthesis: weight;
+  font-weight: 600;
+}
+.brand,
+.panel-heading h2,
+.task-name,
+.todo-tabs button,
+.phase-tabs button,
+.muted,
+.sound span,
+.current-task,
+.tiny-label,
+.round,
+.setting-row,
+.task-footer,
+.start,
+.timer-top,
+.tasks input,
+.date,
+.empty p,
+.chart-caption,
+footer {
+  font-weight: 600;
+}
+.workspace {
+  text-shadow: 0 1px 2px #06182b55;
+}
+.time {
+  font-weight: 400;
+  font-synthesis: none;
+}
+.tasks input {
+  font-size: 14px;
+}
+.stat-numbers strong {
+  font-weight: 600;
+}
+:root {
+  font-family:
+    "Segoe UI Variable Text", "Segoe UI", "YouYuan", "幼圆",
+    "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+  padding: 0;
+}
+.brand-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 10, 24, 0.24));
+}
+.brand-icon,
+.dark .brand-icon {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.motion-disabled .glass-surface::before,
+.motion-disabled .glass-light {
+  transform: none;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-surface::before {
+    transform: none !important;
+    scale: 1 !important;
+  }
+  button::after {
+    transform: none !important;
+  }
+}
